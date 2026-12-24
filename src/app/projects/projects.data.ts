@@ -39,7 +39,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'projectx25',
-    name: 'ProjectX25',
+    name: 'ProjectX',
     category: 'Static Website',
     url: 'https://projectx25.netlify.app/',
     description:
