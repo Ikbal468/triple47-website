@@ -1,0 +1,79 @@
+<ion-content>
+  <section class="section head">
+    <div class="container">
+      <span class="eyebrow">Portfolio</span>
+      <h1 class="section-title">Projects</h1>
+      <p class="section-sub">
+        Live products and custom systems delivered end-to-end. Click any preview to open the live site.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Project filters">
+        @for (f of filters; track f.value) {
+        <button
+          type="button"
+          role="tab"
+          class="tab mono"
+          [class.on]="active() === f.value"
+          [attr.aria-selected]="active() === f.value"
+          (click)="select(f.value)"
+        >
+          {{ f.label }}
+        </button>
+        }
+      </div>
+
+      <div class="grid">
+        @for (p of visible(); track p.id) {
+        <article class="project glass lift">
+          <div class="meta">
+            <span class="chip mono">{{ p.category }}</span>
+            @if (p.badge) {
+            <span class="chip alt mono"><span class="pulse-dot"></span> {{ p.badge }}</span>
+            }
+          </div>
+
+          @if (p.url) {
+          <app-device-frame [url]="p.url" [title]="p.name"></app-device-frame>
+          } @else {
+          <div class="phone-wrap">
+            <app-phone-mockup></app-phone-mockup>
+          </div>
+          }
+
+          <h3>{{ p.name }}</h3>
+          <p class="desc">{{ p.description }}</p>
+
+          @if (p.credentials; as c) {
+          <div class="creds">
+            <div class="creds-title mono">🔑 Demo Credentials</div>
+            <div class="row">
+              <span class="mono"><small>Username:</small> {{ c.username }}</span>
+              <button type="button" class="copy mono" (click)="copy('Username', c.username)">Copy</button>
+            </div>
+            <div class="row">
+              <span class="mono"><small>Password:</small> {{ c.password }}</span>
+              <button type="button" class="copy mono" (click)="copy('Password', c.password)">Copy</button>
+            </div>
+          </div>
+          } @if (p.cta; as cta) {
+          <ion-button class="t47-btn" color="primary" [routerLink]="cta.route" [queryParams]="{ service: cta.service }"
+            >{{ cta.label }}</ion-button
+          >
+          }
+        </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <app-footer></app-footer>
+
+  <ion-toast
+    [isOpen]="toastOpen()"
+    [message]="toastMessage()"
+    [duration]="1800"
+    position="bottom"
+    color="primary"
+    (didDismiss)="toastOpen.set(false)"
+  ></ion-toast>
+</ion-content>

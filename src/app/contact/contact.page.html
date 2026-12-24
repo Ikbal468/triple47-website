@@ -1,0 +1,68 @@
+<ion-content>
+  <section class="section">
+    <div class="container wrap">
+      <div class="intro">
+        <span class="eyebrow">Contact</span>
+        <h1 class="section-title">Let's build something <span class="gradient-text">together.</span></h1>
+        <p class="section-sub">
+          Tell me about your project. Your brief is formatted into a WhatsApp message so we can talk directly.
+        </p>
+        <a class="direct mono" [href]="directUrl" target="_blank" rel="noopener noreferrer">
+          <span class="pulse-dot"></span> Chat Directly on WhatsApp (+601125486248)
+        </a>
+      </div>
+
+      <form class="glass form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <h2 class="mono">WhatsApp Message Builder</h2>
+
+        <label>
+          <span>Project Type</span>
+          <select formControlName="projectType">
+            <option value="" disabled>Select a project type</option>
+            @for (t of projectTypes; track t) {
+            <option [value]="t">{{ t }}</option>
+            }
+          </select>
+          @if (invalid('projectType')) {
+          <small class="err">Please select a project type.</small>
+          }
+        </label>
+
+        <label>
+          <span>Estimated Timeline</span>
+          <select formControlName="timeline">
+            <option value="" disabled>Select a timeline</option>
+            @for (t of timelines; track t) {
+            <option [value]="t">{{ t }}</option>
+            }
+          </select>
+          @if (invalid('timeline')) {
+          <small class="err">Please select a timeline.</small>
+          }
+        </label>
+
+        <label>
+          <span>Your Name</span>
+          <input type="text" formControlName="name" placeholder="e.g. Ahmad" autocomplete="name" />
+          @if (invalid('name')) {
+          <small class="err">Please enter your name.</small>
+          }
+        </label>
+
+        <label>
+          <span>Project Brief / Requirements</span>
+          <textarea formControlName="brief" rows="5" placeholder="Describe what you need..."></textarea>
+          @if (invalid('brief')) {
+          <small class="err">Please add at least 10 characters.</small>
+          }
+        </label>
+
+        <ion-button class="t47-btn" type="submit" color="primary" expand="block" size="large">
+          Send via WhatsApp
+        </ion-button>
+      </form>
+    </div>
+  </section>
+
+  <app-footer></app-footer>
+</ion-content>
